@@ -1,10 +1,31 @@
-export const reviews = [
-  { id: 1, title: "인터스텔라", content: "음악이 정말 좋았다", rating: 5 },
-  { id: 2, title: "기생충", content: "마지막까지 긴장됐다", rating: 4 },
-  { id: 3, title: "라라랜드", content: "색감이 예뻤다", rating: 3 },
-];
+import {
+  collection, doc, getDocs, getDoc, addDoc, updateDoc, deleteDoc,
+  query, orderBy, serverTimestamp,
+} from "firebase/firestore";
+import { db } from "./firebase";
+
+const reviewsRef = collection(db, "reviews");
+
+export async function getReviews() {
+  const q = query(reviewsRef, orderBy("createdAt", "desc"));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+export async function getReview(id) {
+  const snapshot = await getDoc(doc(db, "reviews", id));
+  if (!snapshot.exists()) return null;
+  return { id: snapshot.id, ...snapshot.data() };
+}
 
 export async function addReview(review) {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  reviews.push({ id: Date.now(), ...review });
+  await addDoc(reviewsRef, { ...review, createdAt: serverTimestamp() });
+}
+
+export async function updateReview(id, data) {
+  await updateDoc(doc(db, "reviews", id), data);
+}
+
+export async function deleteReview(id) {
+  await deleteDoc(doc(db, "reviews", id));
 }

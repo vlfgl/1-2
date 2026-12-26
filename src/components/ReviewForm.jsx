@@ -3,13 +3,13 @@ import Button from "./Button";
 import Input from "./Input";
 import StarRating from "./StarRating";
 
-function ReviewForm({ onSubmit }) {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [rating, setRating] = useState(5);
+function ReviewForm({ initialValues = { title: "", content: "", rating: 5 }, onSubmit }) {
+  const [title, setTitle] = useState(initialValues.title);
+  const [content, setContent] = useState(initialValues.content);
+  const [rating, setRating] = useState(initialValues.rating);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-
+  
   async function handleSubmit(e) {
     e.preventDefault();
 
