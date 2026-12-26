@@ -1,5 +1,10 @@
 function Loading({ message = "불러오는 중..." }) {
-  return <p style={{ padding: "32px 0" }}>{message}</p>;
+  return (
+    <div className="state">
+      <div className="spinner" />
+      <p>{message}</p>
+    </div>
+  );
 }
 
 export default Loading;

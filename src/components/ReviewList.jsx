@@ -7,7 +7,7 @@ function ReviewList({ reviews }) {
   }
 
   return (
-    <div>
+    <div className="review-list">
       {reviews.map((review) => (
         <ReviewCard
           key={review.id}

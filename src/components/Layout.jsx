@@ -1,20 +1,18 @@
-import { NavLink, Outlet } from "react-router";
-
-const linkStyle = ({ isActive }) => ({
-  marginRight: "16px",
-  fontWeight: isActive ? "bold" : "normal",
-});
+import { Link, NavLink, Outlet } from "react-router";
 
 function Layout() {
   return (
-    <div style={{ maxWidth: "640px", margin: "0 auto", padding: "16px" }}>
-      <header style={{ borderBottom: "1px solid #ccc", paddingBottom: "12px" }}>
-        <nav>
-          <NavLink to="/" style={linkStyle}>홈</NavLink>
-          <NavLink to="/reviews" style={linkStyle}>리뷰 목록</NavLink>
-        </nav>
+    <div>
+      <header className="header">
+        <div className="header-inner">
+          <Link to="/" className="brand">🎬 영화 리뷰</Link>
+          <nav className="nav">
+            <NavLink to="/" end>홈</NavLink>
+            <NavLink to="/reviews">리뷰 목록</NavLink>
+          </nav>
+        </div>
       </header>
-      <main>
+      <main className="main">
         <Outlet />
       </main>
     </div>

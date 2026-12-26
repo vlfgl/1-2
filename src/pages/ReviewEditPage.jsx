@@ -20,9 +20,11 @@ function ReviewEditPage() {
     navigate(`/reviews/${review.id}`);
   }
 
-  return (
+    return (
     <div>
-      <h1>리뷰 수정</h1>
+      <div className="page-header">
+        <h1>리뷰 수정</h1>
+      </div>
       <ReviewForm initialValues={review} onSubmit={handleUpdate} />
     </div>
   );

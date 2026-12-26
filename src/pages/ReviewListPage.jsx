@@ -15,9 +15,13 @@ function ReviewListPage() {
 
   return (
     <div>
-      <h1>영화 리뷰</h1>
-      <Link to="/reviews/new">리뷰 쓰기</Link>
-      <RatingFilter value={rating} onChange={setRating} />
+      <div className="page-header">
+        <h1>리뷰 목록</h1>
+        <Link to="/reviews/new" className="btn btn-primary">리뷰 쓰기</Link>
+      </div>
+      <div className="toolbar">
+        <RatingFilter value={rating} onChange={setRating} />
+      </div>
       {loading && <Loading />}
       {error && <ErrorState onRetry={reload} />}
       {!loading && !error && <ReviewList reviews={filteredReviews} />}

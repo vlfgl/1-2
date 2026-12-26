@@ -31,17 +31,23 @@ function ReviewDetailPage() {
     }
   }
 
-  return (
+    return (
     <div>
-      <h1>{review.title}</h1>
-      <p>{"⭐".repeat(review.rating)}</p>
-      <p>{review.content}</p>
-      {deleteError && <ErrorState message="삭제에 실패했습니다. 다시 시도하세요." />}
-      <Link to={`/reviews/${review.id}/edit`}>수정</Link>{" "}
-      <Button onClick={handleDelete} disabled={deleting}>
-        {deleting ? "삭제 중..." : "삭제"}
-      </Button>{" "}
-      <Link to="/reviews">목록으로</Link>
+      <Link to="/reviews" className="back-link">← 목록으로</Link>
+      <div className="panel">
+        <h1>{review.title}</h1>
+        <div className="stars detail-stars">
+          {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
+        </div>
+        <p className="detail-content">{review.content}</p>
+        {deleteError && <ErrorState message="삭제에 실패했습니다. 다시 시도하세요." />}
+        <div className="detail-actions">
+          <Link to={`/reviews/${review.id}/edit`} className="btn btn-secondary">수정</Link>
+          <Button variant="danger" onClick={handleDelete} disabled={deleting}>
+            {deleting ? "삭제 중..." : "삭제"}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

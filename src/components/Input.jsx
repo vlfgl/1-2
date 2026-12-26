@@ -1,12 +1,12 @@
-function Input({ label, value, onChange, error }) {
+function Input({ label, value, onChange, error, multiline = false }) {
+  const Field = multiline ? "textarea" : "input";
+
   return (
-    <div style={{ margin: "12px 0" }}>
-      <label>
-        {label}{" "}
-        <input value={value} onChange={(e) => onChange(e.target.value)} />
-      </label>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-    </div>
+    <label className={error ? "field has-error" : "field"}>
+      <span className="field-label">{label}</span>
+      <Field value={value} onChange={(e) => onChange(e.target.value)} />
+      {error && <span className="field-error">{error}</span>}
+    </label>
   );
 }
 

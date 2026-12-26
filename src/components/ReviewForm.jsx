@@ -9,7 +9,7 @@ function ReviewForm({ initialValues = { title: "", content: "", rating: 5 }, onS
   const [rating, setRating] = useState(initialValues.rating);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  
+
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -29,14 +29,19 @@ function ReviewForm({ initialValues = { title: "", content: "", rating: 5 }, onS
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <Input label="제목" value={title} onChange={setTitle} error={errors.title} />
-      <Input label="감상" value={content} onChange={setContent} error={errors.content} />
-      <StarRating value={rating} onChange={setRating} />
-      {errors.submit && <p style={{ color: "red" }}>{errors.submit}</p>}
-      <Button type="submit" disabled={submitting}>
-        {submitting ? "저장 중..." : "저장"}
-      </Button>
+    <form className="panel" onSubmit={handleSubmit}>
+      {errors.submit && <p className="form-error">{errors.submit}</p>}
+      <Input label="영화 제목" value={title} onChange={setTitle} error={errors.title} />
+      <div className="field">
+        <span className="field-label">별점</span>
+        <StarRating value={rating} onChange={setRating} />
+      </div>
+      <Input label="감상" value={content} onChange={setContent} error={errors.content} multiline />
+      <div className="form-actions">
+        <Button type="submit" variant="primary" disabled={submitting}>
+          {submitting ? "저장 중..." : "저장"}
+        </Button>
+      </div>
     </form>
   );
 }

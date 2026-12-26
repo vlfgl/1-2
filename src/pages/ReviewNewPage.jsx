@@ -12,7 +12,9 @@ function ReviewNewPage() {
 
   return (
     <div>
-      <h1>리뷰 쓰기</h1>
+      <div className="page-header">
+        <h1>리뷰 쓰기</h1>
+      </div>
       <ReviewForm onSubmit={handleCreate} />
     </div>
   );
