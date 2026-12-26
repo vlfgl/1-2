@@ -40,3 +40,56 @@ SPA의 특징은 다음과 같습니다.
 * **상태 관리**: SPA는 클라이언트 측에서 애플리케이션 상태를 관리해요. 사용자 인터페이스(UI)의 현재 상태에 따라 서버와 데이터를 주고받아 동기화할 수도 있고요. 덕분에 사용자에게 빠른 인터렉션을 제공할 수 있어요.
 
 * **재사용 가능한 컴포넌트**: SPA는 일반적으로 재사용 가능한 컴포넌트 기반 구조를 가지고 있어, 유지보수성과 확장성이 뛰어나요. 컴포넌트를 독립적으로 개발 및 테스트할 수 있어서 생산성도 향상되고요.
+
+# 🎬 영화 리뷰
+
+내가 본 영화를 기록하는 React SPA입니다. 리뷰를 등록, 조회, 수정, 삭제하고 별점으로 필터링할 수 있습니다.
+
+- **배포 주소:** https://movie-review-sigma-eight.vercel.app
+
+## 기술 스택
+- React 19, Vite
+- React Router (라우팅)
+- Firebase Cloud Firestore (데이터 저장)
+- Vercel (배포)
+
+## 주요 기능
+- 리뷰 목록 조회, 별점 필터
+- 리뷰 상세 조회
+- 리뷰 등록, 수정 (필수값 검증, 저장 중 상태 표시)
+- 리뷰 삭제
+- 로딩, 에러, 빈 상태 처리
+
+## 페이지 구성
+| 주소 | 화면 |
+|---|---|
+| `/` | 홈 (최근 리뷰) |
+| `/reviews` | 리뷰 목록 |
+| `/reviews/new` | 리뷰 등록 |
+| `/reviews/:id` | 리뷰 상세 |
+| `/reviews/:id/edit` | 리뷰 수정 |
+| 그 외 | Not Found |
+
+## 로컬 실행 방법
+```bash
+git clone https://github.com/vlfgl/1-2.git
+cd 1-2
+npm install
+```
+
+`.env.example`을 복사해 `.env`를 만들고 Firebase 웹 앱 설정값을 입력합니다.
+
+```bash
+npm run dev
+```
+
+브라우저에서 http://localhost:5173 을 엽니다.
+
+## 폴더 구조
+```
+src/
+├─ pages/       라우트 단위 화면
+├─ components/  재사용 UI 컴포넌트
+├─ hooks/       데이터 조회 커스텀 훅 (useReviews, useReview)
+└─ lib/         Firebase 설정, Firestore CRUD 함수
+```
