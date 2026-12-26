@@ -5,10 +5,12 @@ import Loading from "../components/Loading";
 import ErrorState from "../components/ErrorState";
 import useReview from "../hooks/useReview";
 import { updateReview } from "../lib/reviews";
+import { useToast } from "../contexts/ToastContext";
 
 function ReviewEditPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const showToast = useToast();
   const { review, loading, error, reload } = useReview(id);
 
   if (loading) return <Loading />;
@@ -16,8 +18,9 @@ function ReviewEditPage() {
   if (!review) return <EmptyState message="없는 리뷰입니다." />;
 
   async function handleUpdate(data) {
-    await updateReview(review.id, data);
-    navigate(`/reviews/${review.id}`);
+  await updateReview(review.id, data);
+  showToast("리뷰를 수정했습니다.");
+  navigate(`/reviews/${review.id}`);
   }
 
     return (

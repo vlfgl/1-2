@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import RatingFilter from "../components/RatingFilter";
 import ReviewList from "../components/ReviewList";
@@ -10,9 +10,10 @@ function ReviewListPage() {
   const [rating, setRating] = useState(0);
   const { reviews, loading, error, reload } = useReviews();
 
-  const filteredReviews =
-    rating === 0 ? reviews : reviews.filter((review) => review.rating === rating);
-
+  const filteredReviews = useMemo(
+    () => (rating === 0 ? reviews : reviews.filter((review) => review.rating === rating)),
+    [reviews, rating]
+  );
   return (
     <div>
       <div className="page-header">
